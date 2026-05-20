@@ -9,8 +9,7 @@ class Applicant extends Model
 {
     use HasFactory;
 
-    // Idugang ang mga bag-o nga fields diri!
-protected $fillable = [
+    protected $fillable = [
         'user_id',
         'first_name',
         'middle_name',
@@ -24,6 +23,37 @@ protected $fillable = [
         'contact_number',
         'resume_path',
         'status',
-        'remarks', // Gindugang ta di boss
-    ];
+        'remarks',
+        'nbi_clearance',
+        'medical_certificate',
+        'neuro_exam',
+        'interview_date',
+        'interview_time',
+        'interview_venue',
+        // ==========================================
+        // MGA BAG-O NGA FIELDS PARA SA SCREENING
+        // ==========================================
+        'education',
+        'experience_years',
+        'trainings',
+        'proof_of_education',
+        'proof_of_experience',
+        'proof_of_trainings',
+        'birth_certificate_path', // <--- GIDUGANG NATON INI DIRI BOSS
+    ]; 
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'interview_date' => 'date',
+            'interview_time' => 'datetime',
+            // Importante ini para ma-save sang insakto ang multiple checkmarks halin sa form
+            'trainings' => 'array', 
+        ];
+    }
 }
